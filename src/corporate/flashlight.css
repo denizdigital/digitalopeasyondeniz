@@ -1,0 +1,59 @@
+/* Flashlight: a near-black curtain with a soft hole at --x/--y. --r is registered so the light can grow and shrink smoothly. */
+@property --r { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --veil { syntax: '<number>'; inherits: true; initial-value: 0; }
+.flash{--x:50%;--y:50%;--r:0px;--veil:0;position:relative;isolation:isolate;overflow:hidden;display:grid;place-items:center;
+  min-height:clamp(640px,66vw,880px);padding:120px 20px;background:#030405;border-top:1px solid rgb(245 245 245 / .05);
+  cursor:crosshair;user-select:none;-webkit-user-select:none;transition:--r .5s ease}
+.flash[data-lit="true"]{--r:clamp(130px,20vw,290px)}
+.flash[data-leaving="true"]{transition:none}
+/* Faint dot grid, as in the source, only visible inside the light. */
+.flash-words{position:absolute;inset:0;z-index:0;margin:0;padding:0;list-style:none;
+  background:radial-gradient(rgb(245 245 245 / .09) 1px,transparent 1px) 0 0/22px 22px}
+.flash-words li{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap}
+.flash-words span{display:block;color:var(--ddo-soft-teal);font-weight:500;letter-spacing:-.03em;text-shadow:0 0 18px rgb(31 165 160 / .35);pointer-events:none}
+.flash-words [data-size="1"] span{font-size:clamp(14px,1.3vw,19px);opacity:.55}
+.flash-words [data-size="2"] span{font-size:clamp(17px,2vw,30px);opacity:.75}
+.flash-words [data-size="3"] span{font-size:clamp(20px,2.9vw,44px);opacity:.9}
+.flash-curtain{position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(var(--r) circle at var(--x) var(--y),transparent 0%,rgb(3 4 5 / .55) 55%,#030405 100%);}
+.flash[data-leaving="true"] .flash-curtain{background:radial-gradient(var(--r) circle at var(--x) var(--y),rgb(4 26 26 / .2) 0%,rgb(3 4 5 / .4) 70%,#030405 100%)}
+.flash::after{content:'';position:absolute;inset:0;z-index:4;pointer-events:none;background:#0B0B0B;opacity:var(--veil)}
+.flash-cursor{position:absolute;z-index:5;left:var(--x);top:var(--y);width:32px;height:32px;translate:-50% -50%;border:2px solid var(--ddo-teal);border-radius:50%;
+  pointer-events:none;opacity:0;transition:opacity .2s}
+@media (hover:hover) and (pointer:fine){.flash[data-lit="true"]:not([data-leaving="true"]) .flash-cursor{opacity:.9}}
+.flash-ring{position:absolute;z-index:2;left:var(--x);top:var(--y);width:80px;height:80px;margin:-40px 0 0 -40px;border-radius:50%;
+  border:2px solid var(--ddo-teal);background:rgb(31 165 160 / .12);opacity:0;pointer-events:none}
+.flash-copy{position:relative;z-index:3;display:grid;justify-items:center;text-align:center;pointer-events:none}
+.flash-copy h2{margin:0 0 26px;font-size:clamp(46px,8.4vw,128px);line-height:1;font-weight:500;letter-spacing:-.065em;
+  color:transparent;background:linear-gradient(180deg,#fff,#cfd5d6 45%,#6d7576);-webkit-background-clip:text;background-clip:text}
+.flash-sub{margin:0 0 42px;font-size:clamp(19px,3.2vw,44px);font-weight:500;letter-spacing:.16em;color:var(--ddo-teal);text-shadow:0 0 28px rgb(31 165 160 / .35)}
+.flash-cta{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:16px;min-height:60px;padding:10px 12px 10px 34px;border-radius:99px;
+  background:var(--ddo-off-white);color:#0B0B0B;font-weight:500;font-size:17px;letter-spacing:.04em;pointer-events:auto;cursor:pointer;
+  transition:scale .25s ease,box-shadow .3s ease}
+.flash-cta::before{content:'';position:absolute;inset:0;z-index:-1;background:var(--ddo-teal);scale:0 1;transform-origin:left;transition:scale .45s cubic-bezier(.2,.7,.2,1)}
+.flash-cta i{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#0B0B0B;color:var(--ddo-off-white);transition:rotate .3s}
+.flash-cta svg{width:16px;height:16px;fill:currentColor}
+.flash-cta:is(:hover,:focus-visible){scale:1.04;box-shadow:0 0 40px rgb(31 165 160 / .3);color:#04201f}
+.flash-cta:is(:hover,:focus-visible)::before{scale:1 1}
+.flash-cta:is(:hover,:focus-visible) i{rotate:45deg}
+.flash-cta:active{scale:.97}
+.flash-cta:focus-visible{outline:2px solid var(--ddo-soft-teal);outline-offset:4px}
+.flash-note{margin:20px 0 0;max-width:34ch;font-size:13px;color:rgb(245 245 245 / .45)}
+.flash-hint{position:absolute;z-index:3;bottom:36px;left:0;right:0;margin:0;text-align:center;font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+  color:rgb(245 245 245 / .32);pointer-events:none;transition:opacity .4s;animation:flash-hint 2.4s ease-in-out infinite alternate}
+.flash[data-lit="true"] .flash-hint{opacity:0}
+.flash-hint .coarse{display:none}
+@media (hover:none),(pointer:coarse){.flash-hint .fine{display:none}.flash-hint .coarse{display:inline}.flash{cursor:default}}
+@keyframes flash-hint{from{opacity:.35}to{opacity:1}}
+@media (max-width:719px){
+  .flash{min-height:max(860px,100svh);padding:96px 16px}
+  .flash-hint{bottom:14px;font-size:11px;letter-spacing:.2em}
+  .flash-cta{font-size:15px;padding-left:26px}
+}
+/* Reduced motion: no tracking needed — the names are shown dimly around the copy and the CTA is a plain link. */
+@media (prefers-reduced-motion:reduce){
+  .flash{transition:none;--r:0px}
+  .flash-curtain{background:rgb(3 4 5 / .78)}
+  .flash-hint{display:none}
+  .flash-cta,.flash-cta::before,.flash-cta i{transition:none}
+}

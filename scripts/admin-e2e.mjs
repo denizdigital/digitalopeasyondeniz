@@ -1,0 +1,82 @@
+// End-to-end check of /admin against a running server: node scripts/admin-e2e.mjs <base> <user> <password>
+import { chromium } from '@playwright/test';
+const [base, user, password] = process.argv.slice(2);
+const b = await chromium.launch({ channel: 'chrome' });
+const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+const errors = []; p.on('pageerror', e => errors.push(e.message));
+const log = (...a) => console.log('•', ...a);
+const seen = async loc => { try { await loc.waitFor({ state: 'visible', timeout: 8000 }); return true; } catch { return false; } };
+const ok = (cond, msg) => { if (!cond) { console.log('✖', msg); process.exitCode = 1; } else log(msg); };
+
+await p.goto(base + '/admin');
+await p.getByLabel('Kullanıcı adı').fill(user);
+await p.getByLabel('Parola').fill('yanlis-parola-00');
+await p.getByRole('button', { name: 'Giriş yap' }).click();
+ok(await seen(p.getByRole('alert').filter({ hasText: 'hatalı' })), 'wrong password shows an error');
+await p.getByLabel('Parola').fill(password);
+await p.getByRole('button', { name: 'Giriş yap' }).click();
+await p.getByRole('heading', { name: 'Referanslar' }).waitFor();
+ok((await p.locator('.ad-list li').count()) >= 2, 'list shows the existing projects');
+const cookies = await p.context().cookies();
+ok(cookies.some(c => c.httpOnly && /ddo_admin/.test(c.name)), 'session cookie is HttpOnly');
+ok(!(await p.evaluate(() => document.cookie)).includes('ddo_admin'), 'page script cannot read the session cookie');
+
+await p.getByRole('button', { name: '+ Yeni proje' }).click();
+await p.getByLabel('Başlık').fill('E2E Test Projesi');
+ok(await p.getByLabel('Adres (slug)').inputValue() === 'e2e-test-projesi', 'slug follows the title');
+await p.getByLabel('Kısa açıklama').fill('Uçtan uca test için oluşturulan kayıt.');
+await p.getByLabel('1. bölüm başlığı').fill('Tasarım sorusu');
+await p.getByLabel('Metin').first().fill('Bu bölüm testte yazıldı.');
+await p.locator('fieldset.ad-image').first().locator('input[type=file]').setInputFiles('public/icon-512.png');
+await p.locator('fieldset.ad-image').first().getByLabel('Alternatif metin').fill('Test kapağı');
+await p.locator('.ad-gallery input[type=file]').setInputFiles(['public/apple-touch-icon.png', 'public/favicon-64.png']);
+await p.locator('.ad-gallery li').nth(1).waitFor();
+for (const [i, alt] of [[0, 'Galeri bir'], [1, 'Galeri iki']]) await p.locator('.ad-gallery li').nth(i).getByLabel('Alternatif metin').fill(alt);
+await p.getByLabel(/Yayında/).check();
+await p.getByRole('button', { name: 'Kaydet' }).click();
+const published = await seen(p.getByRole('status').filter({ hasText: 'kaydedildi ve yayında' }));
+if (!published) console.log('  panel says:', await p.locator('.ad-error').allTextContents());
+ok(published, 'publishing a new project with uploads succeeds');
+
+await p.getByRole('button', { name: 'Ana sayfa seçimi' }).click();
+await p.getByLabel('Sağ alt kare').selectOption({ label: 'E2E Test Projesi' });
+const disabled = await p.getByLabel('Sol büyük kart').locator('option', { hasText: 'E2E Test Projesi' }).isDisabled();
+ok(disabled, 'a project chosen in one slot is disabled in the others');
+await p.getByRole('button', { name: 'Seçimi kaydet' }).click();
+ok(await seen(p.getByRole('status').filter({ hasText: 'Ana sayfa referansları kaydedildi' })), 'home slots saved');
+
+const site = await b.newPage({ viewport: { width: 1280, height: 900 } });
+await site.goto(base + '/referanslar', { waitUntil: 'networkidle' });
+ok(await site.getByText('E2E Test Projesi').first().isVisible(), 'the list shows the new project');
+await site.goto(base + '/referanslar/e2e-test-projesi', { waitUntil: 'networkidle' });
+ok(await seen(site.getByRole('heading', { level: 1, name: 'E2E Test Projesi' })), 'the detail page renders the new project');
+ok((await site.locator('.rd-shots img').count()) === 2, 'the detail gallery shows the uploads');
+await site.goto(base + '/', { waitUntil: 'networkidle' });
+await site.locator('#home-refs-title').scrollIntoViewIfNeeded();
+await site.waitForTimeout(800);
+ok((await site.locator('.home-ref-bottom h3').textContent())?.includes('E2E Test Projesi'), 'home shows it in the chosen slot');
+
+await p.getByRole('button', { name: 'Referanslar' }).click();
+await p.locator('.ad-list li', { hasText: 'E2E Test Projesi' }).getByRole('button', { name: 'Düzenle' }).click();
+await p.getByLabel(/Taslak/).check();
+await p.getByRole('button', { name: 'Kaydet' }).click();
+await p.getByRole('status').filter({ hasText: '(taslak)' }).waitFor();
+ok(await p.locator('.ad-list li', { hasText: 'E2E Test Projesi' }).getByText('Taslakta — ana sayfada görünmüyor').isVisible(), 'the panel warns about a draft left in a slot');
+const res = await site.goto(base + '/referanslar/e2e-test-projesi', { waitUntil: 'load' });
+ok(res.status() === 404 && await seen(site.getByRole('heading', { name: 'Bu sayfa bulunamadı.' })), 'an unpublished project returns 404');
+await site.goto(base + '/', { waitUntil: 'networkidle' });
+await site.locator('#home-refs-title').scrollIntoViewIfNeeded(); await site.waitForTimeout(800);
+ok(await site.locator('.home-ref-bottom.home-ref-empty').isVisible(), 'its home slot shows as empty, not duplicated');
+
+await p.locator('.ad-list li', { hasText: 'E2E Test Projesi' }).getByRole('button', { name: 'Sil' }).click();
+await p.getByRole('button', { name: 'Kalıcı olarak sil' }).click();
+ok(await seen(p.getByRole('status').filter({ hasText: 'silindi' })), 'deleting asks for confirmation and removes the project');
+await p.getByRole('button', { name: 'Çıkış' }).click();
+ok(await seen(p.getByRole('button', { name: 'Giriş yap' })), 'logout returns to the sign-in form');
+await p.reload();
+ok(await seen(p.getByRole('button', { name: 'Giriş yap' })), 'after logout a reload stays signed out');
+const phone = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+await phone.goto(base + '/admin'); await phone.waitForTimeout(500);
+ok(await phone.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sign-in has no horizontal overflow at 390');
+console.log(JSON.stringify({ errors }));
+await b.close();

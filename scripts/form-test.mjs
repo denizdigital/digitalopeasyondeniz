@@ -1,0 +1,30 @@
+// Contact form: required fields, network error keeps the input, real server success shows the server's reference,
+// double submit sends once. node scripts/form-test.mjs <base>
+import { chromium } from '@playwright/test';
+const base = process.argv[2] ?? 'http://127.0.0.1:4173';
+const b = await chromium.launch({ channel: 'chrome' });
+let fail = 0; const ok = (c, m) => { console.log(c ? '  ✓' : '  ✖', m); if (!c) fail++; };
+const p = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+await p.goto(base + '/iletisim', { waitUntil: 'load' }); await p.waitForTimeout(1200);
+const next = p.getByRole('button', { name: /Devam et/ });
+await next.click(); await p.waitForTimeout(300);
+ok(await p.getByText('Nasıl bir işletmeniz var?').isVisible(), 'cannot continue without choosing a business type');
+await p.getByLabel('Hizmet işletmesi').check(); await next.click();
+await p.getByLabel('Öncelikli hizmet').selectOption({ label: 'SEO & GEO' }); await next.click();
+await p.getByLabel('Adınız').fill('Form Testi'); await p.getByLabel('E-posta').fill('test@example.com');
+await p.getByLabel('Ne üzerinde çalışmak istiyorsunuz?').fill('Uçtan uca form testi mesajı.');
+let posts = 0;
+await p.route('**/api/proje-talebi', r => { posts++; return r.abort('failed'); });
+await p.getByRole('button', { name: /Proje talebini kaydet/ }).click(); await p.waitForTimeout(800);
+ok(await p.getByRole('alert').isVisible() && await p.getByLabel('Adınız').inputValue() === 'Form Testi', 'network error: message shown, input kept, no success claimed');
+await p.unroute('**/api/proje-talebi');
+await p.route('**/api/proje-talebi', async r => { posts++; await r.continue(); });
+posts = 0;
+const send = p.getByRole('button', { name: /Proje talebini kaydet/ });
+await Promise.all([send.click(), send.click({ timeout: 1000 }).catch(() => {})]);
+await p.getByRole('status').waitFor({ timeout: 8000 });
+const text = await p.getByRole('status').textContent();
+ok(/DDO-[0-9A-F]{8}/.test(text), 'success shows the server reference ' + (text.match(/DDO-[0-9A-F]{8}/)?.[0] ?? ''));
+ok(posts === 1, `double click sent ${posts} request(s)`);
+await b.close();
+console.log(fail ? fail + ' failures' : 'all passed'); process.exitCode = fail ? 1 : 0;

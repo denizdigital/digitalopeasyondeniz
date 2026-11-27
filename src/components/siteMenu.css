@@ -1,0 +1,87 @@
+/* Site menu, after the reference: a sheet rises from the bottom over a blurred page, a notched close button sits on its edge,
+   large headings arrive one by one; "Hizmetler" moves the headings into a left column and lists the nine services beside them. */
+.site-menu-toggle,.site-menu-close{display:grid;place-content:center;width:46px;height:46px;padding:0;color:var(--ddo-off-white);background:#111517;border:1px solid var(--ddo-border);border-radius:50%}
+.site-menu-toggle{position:fixed;z-index:80;top:calc(16px + env(safe-area-inset-top));right:calc(clamp(16px,3vw,52px) + env(safe-area-inset-right));gap:4px;transition:border-color .3s,background .3s}
+.site-menu-toggle:hover{border-color:var(--ddo-deep-teal);background:#152022}
+.site-menu-toggle[hidden]{display:none}
+.site-menu-toggle span{width:18px;height:1.5px;background:currentColor}
+
+.site-menu-panel{--menu-ease:cubic-bezier(.7,0,.2,1);--menu-bg:#0e1112;position:fixed;inset:0;width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:0;border:0;overflow:hidden;color:var(--ddo-off-white);
+  background:rgb(11 11 11 / 0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .5s var(--menu-ease),backdrop-filter .5s var(--menu-ease),-webkit-backdrop-filter .5s var(--menu-ease);overscroll-behavior:contain}
+.site-menu-panel::backdrop{background:transparent}
+.site-menu-panel[data-phase=open]{background:rgb(11 11 11 / .42);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+html:has(.site-menu-panel[open]){overflow:hidden}
+.site-menu-logo{position:absolute;top:calc(22px + env(safe-area-inset-top));left:clamp(20px,3vw,52px);display:flex;min-height:44px;align-items:center;opacity:0;transition:opacity .4s}
+.site-menu-panel[data-phase=open] .site-menu-logo{opacity:1;transition-delay:.25s}
+
+/* The sheet. Its top edge dips under the close button; the dip is cut from the background layer only. */
+.site-menu-sheet{position:absolute;left:0;right:0;bottom:0;height:85%;transform:translateY(108%);transition:transform .6s var(--menu-ease) .12s}
+.site-menu-panel[data-phase=open] .site-menu-sheet{transform:none;transition-delay:0s}
+.site-menu-sheet::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 40% at 50% 0%,#162123,transparent 70%),var(--menu-bg);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 58'%3E%3Cpath d='M0 0C66 0 86 58 130 58S194 0 260 0Z'/%3E%3C/svg%3E") top center/260px 58px no-repeat,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 260 58'%3E%3Cpath d='M0 0C66 0 86 58 130 58S194 0 260 0Z'/%3E%3C/svg%3E") top center/260px 58px no-repeat exclude,linear-gradient(#000 0 0)}
+.site-menu-sheet::after{content:"";position:absolute;left:50%;top:-6px;width:200px;height:70px;translate:-50% 0;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,rgb(31 165 160 / .26),transparent);filter:blur(6px)}
+.site-menu-close{position:absolute;left:50%;top:-38px;translate:-50% 0;z-index:2;width:72px;height:72px;background:#0b0d0e;border-color:rgb(245 245 245 / .08);color:#c9d3d3;transition:background .3s,color .3s}
+.site-menu-close:hover{color:#fff;background:#121819}
+.site-menu-close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* Headings. At the services level the heading column narrows to the left (its width animates) and the titles shrink. */
+.menu-main{position:absolute;left:0;right:0;top:clamp(56px,10%,110px);display:grid;justify-items:center;align-content:start;gap:clamp(2px,.6vh,10px);
+  transition:right .6s var(--menu-ease),left .6s var(--menu-ease),top .6s var(--menu-ease);animation:menu-in-a .45s var(--menu-ease) both}
+.menu-item{opacity:0;transform:translateY(50%);transition:opacity .6s var(--menu-ease),transform .6s var(--menu-ease)}
+.site-menu-panel[data-phase=open] .menu-item{opacity:1;transform:none;transition-delay:calc(.2s + var(--i) * .06s)}
+.menu-title{display:block;font-size:clamp(40px,5.1vw,66px);line-height:1.22;letter-spacing:-.035em;color:rgb(245 245 245 / .55);text-align:center;transition:color .35s,font-size .6s var(--menu-ease)}
+.menu-title:is(:hover,:focus-visible),.menu-title[aria-current],.menu-title[data-active=true]{color:var(--ddo-off-white)}
+.menu-title[aria-current]::after{content:"";display:block;width:28px;height:2px;margin:2px auto 0;background:var(--ddo-teal)}
+.site-menu-panel :focus-visible{outline:2px solid var(--ddo-soft-teal);outline-offset:4px;border-radius:6px}
+.site-menu-panel[data-level=services] .menu-main{left:var(--col-gap);right:calc(100% - var(--col-a));justify-items:start;top:var(--list-top)}
+.site-menu-panel[data-level=services] .menu-title{font-size:var(--col-a-size);text-align:left}
+.site-menu-panel[data-level=services] .menu-title[aria-current]::after{margin-left:0}
+.site-menu-panel[data-level=services] .menu-title[data-active=true]{color:var(--ddo-off-white)}
+.site-menu-panel[data-level=services] .menu-title[data-active=true]::before{content:"";display:inline-block;width:.32em;height:2px;margin-right:.25em;vertical-align:middle;background:var(--ddo-teal)}
+
+/* The nine services: one list beside "Hizmetler", arriving one by one. */
+.site-menu-panel{--col-gap:clamp(20px,6vw,120px);--col-a:42%;--col-a-size:clamp(30px,3.4vw,48px);--list-top:clamp(64px,11%,120px)}
+.menu-services{list-style:none;margin:0;padding:0;position:absolute;left:calc(var(--col-a) + 2vw);right:var(--col-gap);top:var(--list-top);bottom:100px;
+  display:grid;align-content:start;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;border-left:1px solid rgb(245 245 245 / .08);padding-left:clamp(20px,3vw,48px);
+  visibility:hidden;transition:visibility 0s .4s}
+.menu-services::-webkit-scrollbar{display:none}
+.site-menu-panel[data-level=services] .menu-services{visibility:visible;transition:none}
+.menu-services li{opacity:0;transform:translateX(24px);transition:opacity .35s var(--menu-ease),transform .35s var(--menu-ease)}
+.site-menu-panel[data-level=services] .menu-services li{opacity:1;transform:none;transition-duration:.5s;transition-delay:calc(.18s + var(--j) * .05s)}
+.menu-services a{display:flex;align-items:baseline;gap:14px;min-height:48px;padding-block:6px;font-size:clamp(20px,2vw,30px);line-height:1.25;letter-spacing:-.02em;color:rgb(245 245 245 / .62);transition:color .3s}
+.menu-services a span{font-size:.5em;letter-spacing:.06em;color:var(--ddo-muted);font-variant-numeric:tabular-nums}
+.menu-services a:is(:hover,:focus-visible),.menu-services a[aria-current]{color:var(--ddo-off-white)}
+.menu-services a:is(:hover,:focus-visible) span,.menu-services a[aria-current] span{color:var(--ddo-soft-teal)}
+
+/* Foot: call to action and profiles on the first level. */
+.menu-foot{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom));display:grid;justify-items:center;gap:14px;opacity:0;transition:opacity .4s}
+.site-menu-panel[data-phase=open][data-level=root] .menu-foot{opacity:1;transition-delay:.45s}
+.site-menu-panel[data-level=services] .menu-foot{visibility:hidden}
+.menu-cta{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 34px;border-radius:999px;font-weight:500;color:var(--ddo-off-white);background:linear-gradient(90deg,var(--ddo-deep-teal),var(--ddo-teal));box-shadow:inset 0 0 0 1px rgb(245 245 245 / .18)}
+.menu-foot .menu-channels{justify-content:center}
+
+@media (min-width:768px){
+  .menu-foot{grid-auto-flow:column;align-items:center;gap:28px}
+}
+/* Phones (390px first): two columns of 34% and the rest; headings 21px, services 16px and wrapping, every row at least 44px. */
+@media (max-width:767px){
+  .site-menu-panel{--col-gap:16px;--col-a:34%;--col-a-size:21px;--list-top:68px}
+  .site-menu-sheet{height:88%}
+  .site-menu-close{width:64px;height:64px;top:-34px}
+  .menu-main{top:clamp(70px,16%,150px)}
+  .site-menu-panel[data-level=services] .menu-main{gap:4px}
+  .site-menu-panel[data-level=services] .menu-title{min-height:44px;display:flex;align-items:center}
+  .site-menu-panel[data-level=services] .menu-title[aria-current]::after{display:none}
+  .menu-services{left:calc(var(--col-a) + 4px);padding-left:14px;bottom:24px}
+  .menu-services a{font-size:16px;gap:8px;min-height:44px;padding-block:5px;letter-spacing:-.01em}
+  .menu-services a span{font-size:10px}
+  .menu-cta{width:min(100% - 40px,360px)}
+}
+@media (max-height:620px){.menu-title{font-size:clamp(30px,7vh,46px)}.menu-foot .menu-channels{display:none}}
+@keyframes menu-in-a{from{opacity:0;transform:translateY(16px)}}
+@keyframes menu-in-b{from{opacity:0;transform:translateY(16px)}}
+@media (prefers-reduced-motion:reduce){
+  .site-menu-panel,.site-menu-panel *{transition:none!important;animation:none!important}
+}

@@ -1,0 +1,93 @@
+.experience:not(.is-static) .stage::after {
+  content:''; position:absolute; inset:0; z-index:10; pointer-events:none;
+  background:#000; opacity:var(--scene-blackout,0);
+}
+.growth-screen {position:relative;text-align:center;background:#0B0B0B;color:var(--ddo-off-white);outline:none}
+.growth-title-stage {position:relative;isolation:isolate;overflow:clip;display:grid;place-items:center;min-height:100svh;padding:clamp(36px,8svh,80px) clamp(16px,4vw,64px)}
+/* Option A — a dark real studio: anthracite paper sweep curving into a graphite floor, lit by one large soft source that
+   drifts slowly with the scroll (--light-x/--light-y). A produced plate (GROWTH_STUDIO) can sit underneath. */
+.growth-title-stage {--light-x:30%;--light-y:26%}
+.growth-studio {position:absolute;inset:-4%;z-index:-2;transform-origin:50% 60%;
+  background:var(--studio-desktop,none) center/cover,linear-gradient(180deg,#1b1f20 0%,#141718 46%,#0e1011 62%,#0b0b0b 100%)}
+.growth-light {position:absolute;inset:0;background:radial-gradient(42% 52% at var(--light-x) var(--light-y),rgb(233 237 235 / .16),rgb(203 234 230 / .05) 45%,transparent 72%);mix-blend-mode:screen}
+.growth-floor {position:absolute;left:0;right:0;bottom:0;height:42%;
+  background:radial-gradient(60% 70% at var(--light-x) 0%,rgb(245 245 245 / .07),transparent 70%),linear-gradient(180deg,transparent,rgb(0 0 0 / .45));
+  box-shadow:inset 0 1px 0 rgb(245 245 245 / .05)}
+@media(max-width:739px){.growth-studio{background:var(--studio-mobile,none) center/cover,linear-gradient(180deg,#1b1f20 0%,#141718 50%,#0b0b0b 100%)}}
+.growth-screen .concept-heading {margin:0;width:100%;font-size:clamp(48px,min(13vw,21svh),162px);font-weight:500;line-height:1.08;letter-spacing:-.064em;text-shadow:0 2px 18px #040b0e88}
+.concept-heading span {display:block}
+.growth-emphasis {margin-top:.12em;font-size:.66em;line-height:1.2;letter-spacing:-.044em;color:var(--ddo-pale-teal)}
+/* One pinned screen. The stage is the coordinate space for the headline, the folder and the cards. */
+.growth-title-stage {--veil:0;--stack-top:clamp(120px,17svh,170px)}
+.growth-title-stage::after {content:'';position:absolute;inset:0;z-index:20;pointer-events:none;background:#000;opacity:var(--veil)}
+.growth-screen[data-layout=stack] {height:540svh}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .growth-title-stage {position:sticky;top:0;height:100svh;min-height:0;padding:0;perspective:1200px}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-stack {display:contents}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-card {position:absolute;top:var(--stack-top);right:clamp(24px,6vw,110px);width:min(500px,42vw);will-change:transform}
+.growth-screen[data-layout=stack] .concept-heading {will-change:transform}
+/* A light passes across the words as they come out of the dark. */
+.growth-screen .concept-heading span {--ink:var(--ddo-off-white);color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,var(--ink) calc(var(--sweep,130%) - 14%),#ffffff var(--sweep,130%),var(--ink) calc(var(--sweep,130%) + 14%));
+  text-shadow:none;filter:drop-shadow(0 2px 18px #040b0e88)}
+.growth-screen .concept-heading .growth-emphasis {--ink:var(--ddo-pale-teal)}
+.growth-screen .concept-heading {--sweep:130%}
+/* The pile: an invisible box on the left (at the foot on phones) where read cards come to rest. */
+.growth-pile {display:none}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .growth-pile {display:block;position:absolute;left:clamp(24px,6vw,110px);top:calc(var(--stack-top) + 10px);width:min(440px,34vw);height:min(58svh,520px);pointer-events:none}
+.concept-tab {position:absolute;left:0;top:0;translate:0 -100%;padding:8px 18px;border-radius:12px 12px 0 0;font-size:26px;font-weight:500;color:var(--concept-ink);background:var(--concept-paper);opacity:0;white-space:nowrap}
+.growth-screen:not([data-layout=stack]) .concept-tab {display:none}
+.growth-screen[data-layout=stack] .concept-card {overflow:visible}
+.growth-screen[data-layout=stack] .concept-art {border-radius:inherit}
+.growth-screen .concept-card {text-align:left}
+.concept-stack { display:grid; gap:20px; width:min(100%,1160px); }
+.concept-card {
+  box-shadow:0 18px 50px #000a;
+  position:relative; display:grid; min-width:0; overflow:hidden; isolation:isolate; transform-origin:center bottom;
+  color:var(--concept-ink); background:var(--concept-paper); border:1px solid color-mix(in srgb,var(--concept-ink) 17%,var(--concept-paper));
+  border-radius:14px; box-shadow:0 10px 35px #0004;
+}
+.concept-character { --concept-paper:#211a35; --concept-ink:#f5efff; --concept-accent:#c2adff; }
+.concept-intelligence { --concept-paper:#10292e; --concept-ink:#ebf6f5; --concept-accent:#84d2ce; }
+.concept-freedom { --concept-paper:#39271f; --concept-ink:#faf0df; --concept-accent:var(--ddo-gold); }
+.concept-art { position:absolute; inset:0 0 auto; height:60%; z-index:-1; overflow:hidden; }
+.concept-art img { width:100%; height:100%; object-fit:cover; object-position:32% 50%; }
+.concept-art::after { content:''; position:absolute; inset:0; background:linear-gradient(to bottom,transparent 35%,var(--concept-paper) 100%); }
+.concept-card::before { content:''; height:clamp(150px,22svh,215px); }
+.concept-copy { padding:clamp(20px,5vw,34px); align-self:center; background:radial-gradient(ellipse at 8% 100%,color-mix(in srgb,var(--concept-accent) 11%,transparent),transparent 70%); }
+.concept-copy h3 { font-size:clamp(29px,7.6vw,42px); line-height:1.04; letter-spacing:-.052em; font-weight:500; margin:16px 0; max-width:19ch; text-wrap:balance; }
+.concept-copy p { font-size:clamp(16px,1.18vw,19px); line-height:1.5; margin:10px 0 0; }
+.concept-copy .concept-name { display:flex; align-items:center; gap:12px; margin:0; color:var(--concept-accent); font-size:13px; font-weight:500; }
+.concept-name span { font-variant-numeric:tabular-nums; padding-right:12px; border-right:1px solid currentColor; }
+@media(min-width:740px) {
+  .growth-title-stage { --stack-top:clamp(150px,22svh,220px); }
+  .concept-card { grid-template-columns:40% 60%; min-height:clamp(390px,36vw,500px); border-radius:20px; }
+  .concept-card::before { display:none; }
+  .concept-art { inset:0; height:auto; }
+  .concept-art img { object-position:left center; width:82%; }
+  .concept-art::after { background:linear-gradient(90deg,transparent 24%,color-mix(in srgb,var(--concept-paper) 65%,transparent) 46%,var(--concept-paper) 79%); }
+  .concept-copy { grid-column:2; padding:clamp(30px,4vw,64px); align-self:stretch; align-content:center; }
+  .concept-copy h3 { font-size:clamp(32px,3.4vw,55px); margin:24px 0; }
+}
+
+@media(max-width:739px){.concept-copy {min-height:265px}}
+
+/* Cards keep the stacked (picture above copy) form inside the pinned scene at every width. */
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-card {grid-template-columns:1fr;min-height:0;border-radius:18px}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-card::before {display:block;content:'';height:clamp(120px,18svh,190px)}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-art {inset:0 0 auto;height:62%}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-art img {width:100%;object-position:32% 50%}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-art::after {background:linear-gradient(to bottom,transparent 35%,var(--concept-paper) 100%)}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-copy {grid-column:1;padding:clamp(18px,2.4vw,34px);min-height:0}
+.growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-copy h3 {font-size:clamp(28px,3vw,44px);margin:12px 0}
+@media(max-width:739px){
+  .growth-screen[data-layout=stack] {height:460svh}
+  .growth-title-stage {--stack-top:clamp(96px,13svh,120px)}
+  .growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-card {left:16px;right:16px;width:auto}
+  .growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-card::before {height:clamp(96px,14svh,140px)}
+  .growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-copy {padding:16px 18px 18px}
+  .growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-copy h3 {font-size:28px;margin:8px 0}
+  .growth-screen:is([data-layout=stack],[data-layout=measure]) .concept-copy p {font-size:15px}
+  .growth-screen:is([data-layout=stack],[data-layout=measure]) .growth-pile {left:16px;top:auto;bottom:3svh;width:54vw;height:24svh}
+  .concept-tab {font-size:34px;padding:10px 22px}
+}
+@media(prefers-reduced-motion:reduce){.growth-title-stage::after{display:none}}

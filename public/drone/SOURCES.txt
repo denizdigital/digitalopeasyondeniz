@@ -1,0 +1,7 @@
+Drone page footage, downloaded 2026-11-27 from Mixkit (mixkit.co), each clip page marked "Stock Video Free License"
+(data-license=videoFree: free download for commercial and personal use; license text: https://mixkit.co/license/#videoFree).
+Stock footage, not DDO's own flights. Replace with DDO's own footage when available (work/visual-requests.json: drone-flight).
+flight-land.mp4      https://mixkit.co/free-stock-video/a-road-between-a-big-green-agriculture-field-827/      (720p original file)
+flight-city.mp4      https://mixkit.co/free-stock-video/aerial-view-of-a-city-during-the-day-1616/          (720p original file)
+flight-interior.mp4  https://mixkit.co/free-stock-video/customers-in-a-minimalist-style-restaurant-4385/    (720p original file)
+Posters (*.webp) are first frames of the same clips.

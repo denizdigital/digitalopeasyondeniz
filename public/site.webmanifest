@@ -1,0 +1,14 @@
+{
+  "name": "DDO — Deniz Digital Operate",
+  "short_name": "DDO",
+  "lang": "tr",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0B0B0B",
+  "theme_color": "#0B0B0B",
+  "icons": [
+    { "src": "/favicon-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

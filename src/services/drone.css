@@ -1,0 +1,18 @@
+/* Drone page: parcel overlay, the reveal, the small page companion. */
+.dr-head small{display:block;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ddo-soft-teal);margin-bottom:12px}
+.dr-head h1{margin:0;max-width:14ch;font-size:clamp(36px,5.2vw,80px);line-height:1.02;font-weight:500;letter-spacing:-.045em;text-shadow:0 2px 30px rgb(0 0 0 / .5)}
+.dr-parcels{position:absolute;inset:0;width:100%;height:100%}
+.dr-parcels path{fill:rgb(31 165 160 / .08);stroke:#52C5BE;stroke-width:2.2;stroke-dasharray:10 7;filter:drop-shadow(0 0 4px rgb(31 165 160 / .6))}
+.dr-parcels text{fill:#F5F5F5;font:500 22px Inter,system-ui,sans-serif;letter-spacing:.06em;paint-order:stroke;stroke:rgb(11 11 11 / .6);stroke-width:4}
+.dr-reveal{position:absolute;inset:0;display:grid;place-items:center;color:#E9EDEB}
+.dr-reveal .dr-mark{width:min(36vw,360px);filter:drop-shadow(0 30px 40px rgb(0 0 0 / .6))}
+.dr-mark .dr-rotor{transform-box:fill-box;transform-origin:center;animation:dr-spin .18s linear infinite}
+@keyframes dr-spin{50%{transform:scaleX(.35)}}
+.dr-credit{position:absolute;z-index:3;right:clamp(16px,5vw,80px);bottom:14px;margin:0;font-size:11px;color:rgb(245 245 245 / .55)}
+.dr-follower{position:fixed;z-index:40;right:clamp(12px,2.4vw,32px);bottom:clamp(84px,14svh,140px);width:clamp(44px,5vw,72px);color:#CBEAE6;pointer-events:none;
+  opacity:0;translate:0 20px;transition:opacity .5s,translate .5s}
+.dr-follower[data-on="true"]{opacity:.9;translate:0 0}
+.dr-follower .dr-mark{display:block;width:100%;animation:dr-hover 3.2s ease-in-out infinite alternate;filter:drop-shadow(0 10px 14px rgb(0 0 0 / .5))}
+@keyframes dr-hover{from{transform:translateY(-4px) rotate(-2deg)}to{transform:translateY(4px) rotate(2deg)}}
+@media (max-width:767px){.dr-follower{width:38px;right:10px;bottom:76px}.dr-parcels text{font-size:34px}}
+@media (prefers-reduced-motion:reduce){.dr-mark .dr-rotor,.dr-follower .dr-mark{animation:none}.dr-follower{transition:none}}

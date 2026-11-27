@@ -1,0 +1,10 @@
+.service-workbench{position:relative;isolation:isolate;justify-self:center;width:min(1280px,calc(100% - 32px));margin:0 auto clamp(36px,7vw,90px);background:radial-gradient(ellipse at 42% 0%,#334144,#141a1c 64%,#101517);border:1px solid var(--ddo-divider);border-radius:16px;overflow:hidden}
+.service-workbench-stage{height:clamp(260px,43vw,510px);width:100%;touch-action:pan-y;cursor:grab}.service-workbench-stage:active{cursor:grabbing}.service-workbench-stage canvas{width:100%;height:100%;display:block}
+.service-workbench figcaption{position:relative;z-index:1;padding:0 clamp(18px,4vw,60px) 24px}
+.service-workbench h2{font-size:clamp(21px,2.5vw,40px);letter-spacing:-.04em;line-height:1.13;margin:.3em 0}
+.service-workbench figcaption small{font:500 10px/1.5 ui-monospace,monospace;color:var(--ddo-soft-teal);letter-spacing:.11em}
+.service-workbench-controls:not([hidden]){display:flex;align-items:center;gap:12px;margin-top:15px}
+.service-workbench-controls button{border:1px solid var(--ddo-border);color:var(--ddo-off-white);border-radius:50%;width:44px;height:44px;font-size:22px}
+.service-workbench-controls label{display:grid;font-size:11px;gap:2px;color:var(--ddo-secondary)}.service-workbench-controls input{width:min(40vw,230px);accent-color:var(--ddo-soft-teal)}
+.bench-still{position:absolute;inset:0 0 auto;height:clamp(260px,43vw,510px);background-size:cover;background-position:center;mask-image:linear-gradient(black 72%,transparent)}
+

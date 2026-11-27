@@ -1,0 +1,23 @@
+:root {
+  --studio-surface: radial-gradient(ellipse 80% 300px at 50% 0%, rgb(157 184 185 / 8%), transparent 85%), var(--ddo-black);
+  --ddo-black: #0B0B0B;
+  --ddo-anthracite: #1E1E1E;
+  --ddo-teal: #1FA5A0;
+  --ddo-off-white: #F5F5F5;
+  --ddo-midnight: #111517;
+  --ddo-elevated: #292F31;
+  --ddo-divider: #242B2D;
+  --ddo-border: #343E40;
+  --ddo-deep-teal: #13716F;
+  --ddo-brand-teal: var(--ddo-teal);
+  --ddo-soft-teal: #52C5BE;
+  --ddo-pale-teal: #CBEAE6;
+  --ddo-muted: #718184;
+  --ddo-secondary: #A8B4B5;
+  --ddo-warm-stone: #D7D3CB;
+  --ddo-light-surface: #E9EDEB;
+  --ddo-gold: #D8AD66;
+  --ddo-violet: #5B2EFF;
+  --ddo-soft-violet: #7B61FF;
+  --ddo-sky-blue: #3FA9FF;
+}

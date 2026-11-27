@@ -1,0 +1,14 @@
+[
+  {
+    "key": "drone",
+    "prompt": "Use case: photorealistic-natural. Asset type: single square aerial photograph used inside a premium 3D service presentation for a digital production studio. Primary request: a cinematic high-oblique drone view of a sculptural rocky Mediterranean coastline, dark pine woodland and a single winding coastal road, clear deep muted turquoise sea with a narrow white surf line. Show convincing altitude, depth, fine terrain detail and coastline geometry. Calm soft late-afternoon light, understated dark slate, forest and sea colours, realistic natural photograph. Composition: coastline diagonally traverses frame with land on left, water on right, generous framing suitable for a gentle 4% camera pan. No drone visible, no people, no vehicles as focal point, no text, no logos, no UI, no watermark, no neon. Image must be richly photographic rather than an icon or illustration."
+  },
+  {
+    "key": "camera",
+    "prompt": "Use case: product-mockup. Asset type: square photograph used in a premium digital production micro-world. Primary request: a realistic professional cinema camera with substantial cinema lens and matte box, focus rings, small top handle and side grip, on a low studio base. Three-quarter view with lens facing slightly left toward viewer, the full camera fills central 75% of frame. In the background one out-of-focus rectangular softbox light is visible at upper right, hinting at a real production set. Graphite camera, realistic brushed and rubber material detail, charcoal cyclorama, delicate soft neutral studio rim light, controlled contrast, refined expensive editorial photography. No readable brands, no logo, no text, no UI, no watermark, no glowing outlines, no neon, no futuristic camera."
+  },
+  {
+    "key": "product",
+    "prompt": "Use case: product-mockup. Asset type: square product photograph for an illustrative premium e-commerce and social advertising micro-world. Primary request: one elegant sculptural portable table lamp with a gently domed broad shade, thin cylindrical stem and flat round base, pale warm ivory ceramic finish, photographed on a muted graphite stone plinth in a calm dark studio. The lamp is fully in frame, centered, fills 75% of image height; subtle warm white light beneath its shade. Fine realistic material and shadows. Quiet high-end catalog photography, soft broad key light from upper left, charcoal background, restrained natural ivory and graphite palette. Brandless fictional product; no logo, no text, no UI, no watermark, no border, no neon."
+  }
+]

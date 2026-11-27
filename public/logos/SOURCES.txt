@@ -1,0 +1,8 @@
+Platform logos as published on each company's own website header (fetched 2026-11-23, unmodified).
+Trademarks of their owners; shown only to name the platform, not as a partnership badge.
+shopify: https://shopify-assets.shopifycdn.com/b/shopify-brochure2-assets/d9340911ca8c679b148dd4a205ad2ffa.svg
+woocommerce: inline svg from https://woocommerce.com/
+ikas: https://ikas.com/_next/image?url=https%3A%2F%2Fcms.ikas.com%2Fwp-content%2Fuploads%2F2024%2F12%2Fikas-header-logo.svg&w=96&q=75
+ideasoft: inline svg from https://www.ideasoft.com.tr/
+ticimax: https://static.ticimax.com/uploads/images/ticimax-logo.svg
+tsoft: https://www.tsoft.com.tr/Data/EditorFiles//tsoft-logo.svg

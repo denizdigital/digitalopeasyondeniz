@@ -1,0 +1,108 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--ddo-black);color:var(--ddo-off-white);font:15px/1.5 Inter,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--ddo-border);background:var(--ddo-midnight)}
+button:disabled{opacity:.5;cursor:default}
+a{color:var(--ddo-soft-teal)}
+:focus-visible{outline:2px solid var(--ddo-soft-teal);outline-offset:2px}
+input,select,textarea{width:100%;min-height:42px;padding:9px 12px;border-radius:10px;border:1px solid var(--ddo-border);background:#0f1415}
+textarea{resize:vertical}
+input:invalid:not(:placeholder-shown){border-color:#c2564f}
+label{display:grid;gap:6px;font-size:14px;color:var(--ddo-secondary)}
+small{color:var(--ddo-muted);font-size:12px}
+fieldset{border:1px solid var(--ddo-divider);border-radius:14px;padding:18px;margin:0 0 18px;display:grid;gap:14px}
+legend{padding:0 6px;color:var(--ddo-off-white);font-weight:500}
+legend em{color:var(--ddo-muted);font-style:normal;font-weight:400}
+.ad-center{min-height:100svh;display:grid;place-items:center;padding:20px}
+.ad-login{width:min(100%,380px);display:grid;gap:16px;padding:32px;border:1px solid var(--ddo-divider);border-radius:18px;background:var(--ddo-midnight)}
+.ad-login h1{margin:0;font-size:22px;font-weight:500}
+.ad-primary{background:var(--ddo-teal);border-color:var(--ddo-teal);color:#04201f;font-weight:500}
+.ad-secondary{justify-self:start}
+.ad-danger{color:#f0a49e;border-color:#5b2e2b}.ad-danger.solid{background:#8b2f29;color:#fff;border-color:#8b2f29}
+.ad-link{background:none;border:0;padding:0;color:var(--ddo-soft-teal);min-height:32px}
+.ad-error{margin:0;padding:10px 14px;border-radius:10px;background:#3a1715;color:#f6c4bf}
+.ad-ok{margin:0 0 14px;padding:10px 14px;border-radius:10px;background:#0e2e2c;color:var(--ddo-pale-teal)}
+.ad-note{margin:0;color:var(--ddo-pale-teal)}
+.ad-top{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:12px clamp(16px,3vw,32px);background:rgb(11 11 11 / .92);backdrop-filter:blur(10px);border-bottom:1px solid var(--ddo-divider)}
+.ad-brand{display:flex}
+.ad-tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1}
+.ad-tabs button{border-color:transparent;background:none;color:var(--ddo-secondary)}
+.ad-tabs button[aria-current]{background:var(--ddo-midnight);border-color:var(--ddo-border);color:var(--ddo-off-white)}
+.ad-user{display:flex;align-items:center;gap:10px;color:var(--ddo-muted)}
+.ad-main{width:min(100%,1040px);margin:0 auto;padding:24px clamp(16px,3vw,32px) 80px}
+.ad-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.ad-head h1{margin:0;font-size:26px;font-weight:500}
+.ad-lead{color:var(--ddo-secondary);max-width:70ch}
+.ad-empty{color:var(--ddo-muted)}
+.ad-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ad-list li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;border:1px solid var(--ddo-divider);border-radius:14px;background:var(--ddo-midnight)}
+.ad-list img,.ad-thumb{width:96px;height:64px;object-fit:cover;border-radius:8px;background:#162022;display:block}
+.ad-list strong{display:block}
+.ad-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.ad-tags span{font-size:12px;padding:2px 8px;border-radius:99px;background:#1b2325}
+.ad-status.published{background:#0e2e2c;color:var(--ddo-pale-teal)}
+.ad-status.draft{background:#2d2a1c;color:#e4d3a6}
+.ad-warn{color:#f0c58e}
+.ad-row-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.ad-dialog{width:min(92vw,460px);border:1px solid var(--ddo-border);border-radius:16px;background:var(--ddo-midnight);color:var(--ddo-off-white);padding:24px}
+.ad-dialog::backdrop{background:rgb(0 0 0 / .7)}
+.ad-dialog h2{margin-top:0;font-size:20px;font-weight:500}
+.ad-actions{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.ad-actions.sticky{position:sticky;bottom:0;padding:14px 0;background:linear-gradient(transparent,var(--ddo-black) 30%)}
+.ad-editor{display:grid;gap:4px}
+.ad-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.ad-grid .wide{grid-column:1/-1}
+.ad-section{display:grid;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--ddo-divider)}
+.ad-mini{display:flex;gap:6px;flex-wrap:wrap}.ad-mini button{min-height:34px;font-size:13px;padding:0 10px}
+.ad-image-row{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;align-items:start}
+.ad-image-row img{width:160px;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:#162022}
+.ad-file{position:relative;justify-self:start;display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:10px;border:1px dashed var(--ddo-soft-teal);color:var(--ddo-soft-teal);cursor:pointer}
+.ad-file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ad-file:focus-within{outline:2px solid var(--ddo-soft-teal);outline-offset:2px}
+.ad-gallery ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.ad-gallery li{display:grid;gap:8px;padding:10px;border:1px solid var(--ddo-divider);border-radius:12px}
+.ad-gallery li img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px}
+.ad-status-field label{display:flex;align-items:center;gap:10px;color:var(--ddo-off-white)}
+.ad-status-field input{width:auto;min-height:0}
+.ad-slots{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+.ad-slot-preview{display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:1.6}
+.ad-slot-preview div{position:relative;overflow:hidden;border-radius:10px;border:1px dashed var(--ddo-border);display:grid;align-items:end;background:#111819}
+.ad-slot-preview .s0{grid-row:1/span 2}
+.ad-slot-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6}
+.ad-slot-preview span{position:relative;padding:8px;font-size:13px}
+.ad-slot-fields{display:grid;gap:14px}
+.ad-requests{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ad-requests li{padding:14px;border:1px solid var(--ddo-divider);border-radius:12px;background:var(--ddo-midnight)}
+.ad-requests header{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.ad-requests header span,.ad-requests code{color:var(--ddo-muted);font-size:13px}
+.ad-message{white-space:pre-wrap;color:var(--ddo-secondary)}
+@media(max-width:700px){
+  .ad-grid,.ad-slots,.ad-image-row{grid-template-columns:1fr}
+  .ad-list li{grid-template-columns:72px minmax(0,1fr)}
+  .ad-list img,.ad-thumb{width:72px;height:48px}
+  .ad-row-actions{grid-column:1/-1;justify-content:flex-start}
+}
+.ad-visual-note{display:block;margin-top:6px;color:#d9c9a3;max-width:62ch}
+.ad-inline{display:flex;flex-wrap:wrap;gap:8px 18px;padding:12px 14px;margin:0}
+.ad-inline label{display:flex;align-items:center;gap:8px;color:var(--ddo-off-white)}
+.ad-inline input{width:auto;min-height:0}
+.ad-toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ad-toolbar button{min-height:34px;font-size:13px;padding:0 10px}
+.ad-file.small{min-height:34px;font-size:13px;padding:0 10px}
+.ad-toggle{margin-left:auto;display:inline-flex;gap:4px}
+.ad-toggle button[aria-pressed=true]{background:var(--ddo-teal);border-color:var(--ddo-teal);color:#04201f}
+.ad-body-text{font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;min-height:420px}
+.ad-preview{min-height:420px;padding:22px;border:1px solid var(--ddo-divider);border-radius:12px;background:#0f1415;max-width:none}
+.ad-preview h1{margin:0 0 8px;font-size:30px;font-weight:500}
+.ad-preview-lead{color:var(--ddo-secondary)}
+.ad-preview :is(h2,h3){font-weight:500;margin:26px 0 8px}
+.ad-preview p,.ad-preview li{line-height:1.7}
+.ad-preview img{max-width:100%;border-radius:10px}
+.ad-preview blockquote{margin:16px 0;padding-left:16px;border-left:2px solid var(--ddo-teal);color:var(--ddo-secondary)}
+.ad-source{display:grid;grid-template-columns:1fr 1.4fr auto;gap:10px;align-items:end}
+.ad-redirects{margin-top:22px;padding:14px;border:1px solid var(--ddo-divider);border-radius:12px}
+.ad-redirects summary{cursor:pointer}
+.ad-redirects ul{list-style:none;padding:0;display:grid;gap:6px}
+.ad-redirects code{font-size:13px;color:var(--ddo-pale-teal)}
+@media(max-width:700px){.ad-source{grid-template-columns:1fr}.ad-toggle{margin-left:0}}
+.ad-notified{font-size:12px;padding:2px 8px;border-radius:99px}.ad-notified.sent{background:#0e2e2c;color:var(--ddo-pale-teal)}.ad-notified.failed{background:#3a1715;color:#f6c4bf}

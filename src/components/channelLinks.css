@@ -1,0 +1,21 @@
+.channel-links{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.channel-links a{display:flex;align-items:center;gap:11px;min-height:48px;padding:6px 12px 6px 6px;border-radius:999px;border:1px solid rgb(245 245 245 / .1);
+  background:linear-gradient(180deg,rgb(52 62 64 / .5),rgb(30 30 30 / .4));color:var(--ddo-off-white,#F5F5F5);text-decoration:none;
+  transition:border-color .25s,background-color .25s,transform .25s}
+.channel-links a:hover{border-color:rgb(31 165 160 / .55);transform:translateY(-1px)}
+.channel-links a:focus-visible{outline:2px solid #52C5BE;outline-offset:3px}
+.channel-icon{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#13716F;color:#F5F5F5;
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .18),0 6px 14px -8px rgb(31 165 160 / .9)}
+.channel-icon svg{width:19px;height:19px}
+.channel-text{display:grid;line-height:1.15;min-width:0}
+.channel-text b{font-weight:500;font-size:14px}
+.channel-text small{font-size:12px;color:#A8B4B5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.channel-links a[data-verified="false"] .channel-icon{background:#292F31;color:#CBEAE6;box-shadow:inset 0 0 0 1px rgb(82 197 190 / .45)}
+.channel-links.is-compact{display:flex;flex-wrap:wrap;gap:10px}
+.channel-links.is-compact a{padding:0;min-height:44px;border:0;background:none}
+.channel-links.is-compact .channel-icon{width:44px;height:44px}
+@media (prefers-reduced-motion:reduce){.channel-links a{transition:none}.channel-links a:hover{transform:none}}
+/* Host lists (footer facts, contact facts) style their own <li> rows; channel items keep their own layout. */
+:is(.footer-business,.it-contact-info,.ab-contact) .channel-links.channel-links li{display:block;min-height:0;border:0;grid-template-columns:none;font-size:inherit}
+.channel-text b,.channel-text small{white-space:nowrap}
+.footer-channels{grid-template-columns:repeat(2,minmax(0,1fr))}

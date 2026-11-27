@@ -1,0 +1,3 @@
+# Static-only preview: kept out of search. The Node server (server/start.ts) answers /robots.txt itself.
+User-agent: *
+Disallow: /

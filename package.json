@@ -1,33 +1,7 @@
 {
-  "name": "deniz-digital-operate",
-  "version": "0.1.0",
-  "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "embla-carousel-react": "^8.6.0",
-    "framer-motion": "^12.29.2",
-    "lucide-react": "^0.563.0",
-    "next": "16.1.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3",
-    "zod": "^4.3.6"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.18",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "autoprefixer": "^10.4.23",
-    "babel-plugin-react-compiler": "1.0.0",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.6",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4",
-    "typescript": "^5"
-  }
+  "name": "ddo-website", "private": true, "version": "0.1.0", "type": "module",
+  "scripts": {"start":"node --disable-warning=ExperimentalWarning --experimental-strip-types server/start.ts", "admin:create":"node --disable-warning=ExperimentalWarning --experimental-strip-types server/admin-cli.ts","dev": "vite --host 127.0.0.1", "build": "tsc -b && vite build", "preview": "vite preview --host 127.0.0.1", "typecheck": "tsc -b", "test": "node --disable-warning=ExperimentalWarning node_modules/tsx/dist/cli.mjs --test tests/*.test.ts", "test:browser": "node scripts/browser-check.mjs && node scripts/m3-browser-check.mjs", "test:worlds": "node scripts/m3-browser-check.mjs"},
+  "dependencies": {"@fontsource/inter": "^5.2.5", "@react-three/fiber": "^9.4.0", "gsap": "^3.14.0", "react": "^19.2.0", "react-dom": "^19.2.0", "three": "^0.181.0"},
+  "devDependencies": {"@types/node": "^24.10.0", "@types/react": "^19.2.0", "@types/react-dom": "^19.2.0", "@types/three": "^0.181.0", "@vitejs/plugin-react": "^5.1.0", "@playwright/test": "^1.56.1", "tsx": "^4.20.6", "typescript": "~5.9.3", "vite": "^7.2.0"}
 }
+
